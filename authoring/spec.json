@@ -1,0 +1,422 @@
+{
+  "name": "device-calendar",
+  "version": "0.1.0",
+  "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
+  "title": "Device calendar",
+  "description": "A booking added to the customer's own calendar with no calendar permission: EventKitUI's event editor on iPhone, iPad and Mac, the calendar app's new event screen on Android, and the booking's .ics file on the website, from one calendar entry written in TypeScript, Swift and Kotlin against shared fixtures.",
+  "facilities": [
+    {
+      "id": "device-calendar",
+      "description": "A booking's calendar entry, its iCalendar (.ics) text, and the platform's own screen for adding it to a calendar"
+    }
+  ],
+  "provides": [
+    {
+      "id": "device-calendar",
+      "type": "com.clodhub/device-calendar",
+      "version": "1.0.0",
+      "path": "interfaces/device-calendar.json"
+    }
+  ],
+  "requires": [],
+  "collect": [],
+  "dependencies": [],
+  "tools": {
+    "node": "26.5",
+    "python3": "3.12",
+    "swiftc": "6.4",
+    "xcrun": "72",
+    "gradle": "9.5",
+    "java": "26.0",
+    "sdkmanager": "22.0"
+  },
+  "suites": [
+    {
+      "id": "web",
+      "argv": [
+        "node",
+        "--test",
+        "tests/web.test.ts"
+      ],
+      "tools": {
+        "node": "26.5"
+      },
+      "scope": "required-local",
+      "fixtures": [
+        "examples/consumer.ts",
+        "tests/fixtures/entries.json"
+      ]
+    },
+    {
+      "id": "apple",
+      "argv": [
+        "python3",
+        "tests/native.py",
+        "apple"
+      ],
+      "tools": {
+        "python3": "3.12",
+        "swiftc": "6.4",
+        "xcrun": "72"
+      },
+      "scope": "platform",
+      "fixtures": [
+        "tests/apple/main.swift",
+        "tests/fixtures/entries.json"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "android",
+      "argv": [
+        "python3",
+        "tests/native.py",
+        "android"
+      ],
+      "tools": {
+        "python3": "3.12",
+        "gradle": "9.5",
+        "java": "26.0",
+        "sdkmanager": "22.0"
+      },
+      "scope": "platform",
+      "fixtures": [
+        "tests/android/Main.kt",
+        "tests/android/Json.kt",
+        "tests/android/gradle/build.gradle.kts",
+        "tests/android/gradle/settings.gradle.kts",
+        "tests/fixtures/entries.json"
+      ],
+      "network": true,
+      "timeoutSeconds": 900
+    }
+  ],
+  "platforms": [
+    "android",
+    "apple",
+    "web"
+  ],
+  "templates": [],
+  "text": {
+    "purpose": "`device-calendar` lets a customer add a booking to their own calendar without the application ever reading or writing it. A `CalendarEntry` (uid, title, start, end, place, address, notes, an optional public address, status and sequence) is written the same way in TypeScript, Swift and Kotlin, with its location text and its iCalendar file (RFC 5545), and each language's check runs the same fixtures, the first of which is a booking's `calendar.ics` with the application's own product id. On iPhone, iPad and Mac (Mac Catalyst) `CalendarEntrySheet` shows EventKitUI's event editor, which from iOS 17 runs outside the application and needs no calendar access; on Android `DeviceCalendar.add` opens the calendar app's new event screen (`Intent.ACTION_INSERT` on `CalendarContract.Events`), which needs no permission, and answers false when the device has no calendar app. On the website and the Windows screens `icsText` and `icsDataUrl` give the booking's .ics file. Not on Apple TV (no EventKit there): the Swift entry and its .ics text compile there, the editor does not. The component knows nothing of a server: the application builds the entry from the booking its server answered.",
+    "userInputs": "No settings. The application fills each entry from the booking: the services and the business's name as the title, the place's name and address, the services as the notes, `confirmed`, `tentative` (a booking waiting for payment) or `cancelled` with a higher sequence.",
+    "integration": "Apple: `.sheet(isPresented: $adding) { CalendarEntrySheet(entry: entry) { saved in adding = false } }` where `entry = CalendarEntry(uid: \"\\(booking.id)@\\(host)\", title:, start: booking.startsAt, end: booking.endsAt, place:, address:, notes:)`. On a Mac Catalyst build whose editor asks for access first, call `try await DeviceCalendar.requestWriteAccess(store)` (needs the `NSCalendarsWriteOnlyAccessUsageDescription` text and the calendars entitlement, which apple-host cannot write yet). Android: `if (!DeviceCalendar.add(context, entry)) { /* offer the .ics file or the booking's calendarUrl */ }`. Web: `<a href={icsDataUrl(icsText(entry))} download=\"booking.ics\">`, or the API's `calendarUrl`, which serves the same text. Never put the booking's token in `url`: calendars are shared and synced.",
+    "infrastructure": "None. The calendar app on the device stores the event; the component keeps nothing.",
+    "verification": "Required-local: `node --test tests/web.test.ts` runs the shared fixtures (`tests/fixtures/entries.json`: five entries with their location and .ics text: a confirmed booking with the application's own product id, a home visit in Spanish with accents folded whole, escaping and dropped control characters with a public address and a cancellation, empty lines left out, and four-octet characters near the fold), the default stamp and clock, the refusal of entries only a programming mistake gives, the data address and the example. Platform: `python3 tests/native.py apple` compiles the Swift with `tests/apple/main.swift` for this Mac and runs the same fixtures, then type-checks every source for the iOS simulator, Mac Catalyst and the Apple TV simulator (where the editor is left out). `python3 tests/native.py android` builds `tests/android/gradle` with Gradle: every Kotlin source, `DeviceCalendar` compiled against the Android SDK's `android.jar` (platform 36), then runs the same fixtures and the new event screen's extras on the JVM; it needs the Android SDK (found through `sdkmanager`) and downloads the Kotlin Gradle plugin when Gradle's cache lacks it. No calendar is opened by any check.",
+    "scenarios": "After booking a Relaxing Massage at Example Studio the customer taps \"Add to calendar\": on an iPhone the event editor opens with the title, times, place and notes filled, they pick their personal calendar and save; on Android the calendar app's new event screen opens the same way; on a phone without a calendar app the app offers the booking's .ics file instead; on the website the link downloads booking.ics, which any calendar imports. When the booking is cancelled the app offers the file again with `cancelled` and sequence 1, so a calendar that imported it marks it cancelled.",
+    "updates": "Patch updates replace the files only; the component keeps no data. Events already added stay in the customer's calendars, which own them."
+  },
+  "agentInstructions": "Select this component for an application whose apps or website let customers add a booking to their calendar. No settings or connections; the application's confirmation and wallet screens call it.",
+  "developerInstructions": "Build the entry from the booking the server answered: uid `<booking id>@<host>` (a calendar file the server offers for the booking should use the same, so importing both gives one event), the start and end instants, the place's name and address. Present `CalendarEntrySheet` from a SwiftUI sheet; on Android call `DeviceCalendar.add` from an activity and offer the .ics file when it answers false. Test the Mac Catalyst build once: if its editor asks for calendar access, apple-host must first write the write-only usage text and the calendars entitlement (asked of ClodHub for its next round).",
+  "suitability": {
+    "format": 1,
+    "jobs": [
+      "device-calendar"
+    ],
+    "profiles": [
+      {
+        "id": "any",
+        "load": {},
+        "cost": "none",
+        "regions": [
+          "any"
+        ],
+        "compliance": []
+      }
+    ],
+    "notes": "Runs on the customer's device; no provider is involved."
+  },
+  "infrastructure": {
+    "accounts": [],
+    "deployedReason": "No deployed service: the device's own calendar screens."
+  },
+  "modules": {
+    "web": "web/index.ts",
+    "apple": "apple/Sources",
+    "android": "android/src/main/java"
+  },
+  "licence": "Apache-2.0",
+  "licenceFile": "LICENCE",
+  "noticeFile": "NOTICE",
+  "supportedPlatforms": [
+    "android",
+    "ios",
+    "macos",
+    "web"
+  ],
+  "toolchains": {
+    "android": [
+      {
+        "name": "java",
+        "versionRange": ">=17.0.0 <27.0.0",
+        "probe": [
+          "java",
+          "-version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "--cask",
+            "temurin"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "EclipseAdoptium.Temurin.21.JDK"
+          ],
+          "linux": [
+            "sudo",
+            "apt-get",
+            "install",
+            "--yes",
+            "openjdk-21-jdk"
+          ]
+        },
+        "manual": null
+      },
+      {
+        "name": "sdkmanager",
+        "versionRange": ">=22.0.0 <23.0.0",
+        "probe": [
+          "sdkmanager",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "--cask",
+            "android-commandlinetools"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Install the Android command-line tools 22.0 (version 23 replaces sdkmanager): on Windows and Linux unpack https://dl.google.com/android/repository/commandlinetools-win-15859902_latest.zip (linux in place of win) as cmdline-tools/latest in the SDK folder and put its bin folder on PATH. Set ANDROID_HOME to the SDK folder, then run sdkmanager --licenses, accept every licence, and run sdkmanager \"platform-tools\" \"platforms;android-36\" \"build-tools;36.0.0\"."
+      }
+    ],
+    "ios": [
+      {
+        "name": "xcodebuild",
+        "versionRange": ">=27.0.0 <28.0.0",
+        "probe": [
+          "xcodebuild",
+          "-version"
+        ],
+        "install": {
+          "macos": null,
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Apple targets build only on macOS. Install Xcode 27 from the Mac App Store, open it once, accept the licence and install the iOS and tvOS simulator platforms it offers."
+      },
+      {
+        "name": "xcodegen",
+        "versionRange": ">=2.46.0 <3.0.0",
+        "probe": [
+          "xcodegen",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "xcodegen"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": null
+      }
+    ],
+    "macos": [
+      {
+        "name": "xcodebuild",
+        "versionRange": ">=27.0.0 <28.0.0",
+        "probe": [
+          "xcodebuild",
+          "-version"
+        ],
+        "install": {
+          "macos": null,
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Apple targets build only on macOS. Install Xcode 27 from the Mac App Store, open it once, accept the licence and install the iOS and tvOS simulator platforms it offers."
+      },
+      {
+        "name": "xcodegen",
+        "versionRange": ">=2.46.0 <3.0.0",
+        "probe": [
+          "xcodegen",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "xcodegen"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": null
+      }
+    ],
+    "web": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ]
+  },
+  "classes": [
+    {
+      "reference": {
+        "name": "pkg:clod/com.clodhub/device-calendar-class",
+        "version": "1.0.0",
+        "digest": "772ab02d22b7bd9329b3b4260194d1d164391ce92e10fcea9e68e561dab86269"
+      },
+      "descriptor": {
+        "format": 3,
+        "name": "pkg:clod/com.clodhub/device-calendar-class",
+        "version": "1.0.0",
+        "title": "Device calendar",
+        "summary": "A booking added to the customer's own calendar: the system's event editor on Apple devices and Android, an .ics file on the website",
+        "category": "scheduling/calendars",
+        "presentation": "none",
+        "provides": [
+          {
+            "type": "com.clodhub/device-calendar",
+            "version": "1.0.0",
+            "path": "classes/device-calendar-class/device-calendar.json",
+            "modules": {
+              "web": [
+                "web/index.ts"
+              ],
+              "ios": [
+                "apple/Sources"
+              ],
+              "macos": [
+                "apple/Sources"
+              ],
+              "android": [
+                "android/src/main/java"
+              ]
+            }
+          }
+        ],
+        "requires": [],
+        "settings": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "inventory": [
+          {
+            "path": "classes/device-calendar-class/check.mjs",
+            "digest": "56fb79cdd756465ab638213c8b1fdf8f07e87d6124ca565a63002813ba282b73"
+          },
+          {
+            "path": "classes/device-calendar-class/device-calendar.json",
+            "digest": "db378175944df23e00e272e0c1872219e99daa3a89baeae9eff3265ca2a57810"
+          },
+          {
+            "path": "classes/device-calendar-class/runtime.mjs",
+            "digest": "1d85f0dae92d5c6c859cd48a4211a933718ae3e168554a2b00806183c4b661f0"
+          }
+        ],
+        "verification": [
+          {
+            "id": "shared",
+            "root": "package",
+            "argv": [
+              "node",
+              "classes/device-calendar-class/check.mjs"
+            ],
+            "cwd": ".",
+            "prepare": [],
+            "tools": {
+              "node": "26.5"
+            },
+            "fixtures": [
+              "classes/device-calendar-class/check.mjs"
+            ],
+            "locks": [],
+            "network": false,
+            "timeoutSeconds": 60,
+            "expectedExit": 0,
+            "scope": "required-local",
+            "requirements": []
+          }
+        ]
+      }
+    }
+  ],
+  "implements": [
+    {
+      "name": "pkg:clod/com.clodhub/device-calendar-class",
+      "version": "1.0.0",
+      "digest": "772ab02d22b7bd9329b3b4260194d1d164391ce92e10fcea9e68e561dab86269"
+    }
+  ],
+  "upstream": [],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=26.5.0 <27.0.0",
+      "swift": "=6.4.2",
+      "ios": ">=17.0.0",
+      "macos": ">=14.0.0",
+      "kotlin": "=2.4.21",
+      "java": ">=17.0.0 <27.0.0",
+      "android": ">=8.0.0"
+    },
+    "frameworks": {},
+    "dependencies": [],
+    "styles": {
+      "scope": "none",
+      "namespaces": [],
+      "conflicts": []
+    }
+  },
+  "maintenance": {
+    "owners": [
+      "Level N Ltd"
+    ],
+    "contact": "https://github.com/clodhub/device-calendar/issues",
+    "repository": "https://github.com/clodhub/device-calendar",
+    "updates": {
+      "source": "https://github.com/clodhub/device-calendar/releases",
+      "strategy": "manual"
+    }
+  },
+  "release": {
+    "channel": "features",
+    "fixes": []
+  },
+  "images": [],
+  "vulnerabilityWaivers": []
+}

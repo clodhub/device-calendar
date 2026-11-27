@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "device-calendar-connected",
+  "title": "Device calendar: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.device-calendar",
+      "name": "Device calendar",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/device-calendar",
+      "version": "0.1.0",
+      "ports": [
+        {
+          "id": "device-calendar",
+          "name": "Device calendar",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/device-calendar",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "device-calendar",
+          "name": "Device calendar",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/device-calendar",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Device calendar",
+      "definition": "com.clodhub.device-calendar",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "device-calendar"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "device-calendar"
+      }
+    }
+  ]
+}

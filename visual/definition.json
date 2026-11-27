@@ -1,0 +1,19 @@
+{
+  "id": "com.clodhub.device-calendar",
+  "name": "Device calendar",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/device-calendar",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "device-calendar",
+      "name": "Device calendar",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/device-calendar",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": []
+}

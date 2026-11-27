@@ -1,0 +1,98 @@
+{
+ "format": 1,
+ "description": "Calendar entries with their location and .ics text, read by the TypeScript, Swift and Kotlin checks of device-calendar. The first passes the application's own product id. Instants are UTC; productId, when missing, is the component's default.",
+ "defaultProductId": "-//clodhub//device-calendar//EN",
+ "entries": [
+  {
+   "name": "a confirmed booking at the studio, with the application's own product id",
+   "productId": "-//Example Studio//Bookings//EN",
+   "stamp": "2026-11-26T10:00:00.000Z",
+   "entry": {
+    "uid": "6a1f00000000000000000003@www.example.com",
+    "title": "Relaxing Massage - Example Studio",
+    "start": "2027-03-01T08:00:00.000Z",
+    "end": "2027-03-01T09:00:00.000Z",
+    "place": "Example Studio",
+    "address": "Calle Ejemplo 1, 28001 Madrid",
+    "notes": "Relaxing Massage (60 min)",
+    "url": null,
+    "status": "confirmed",
+    "sequence": 0
+   },
+   "location": "Example Studio, Calle Ejemplo 1, 28001 Madrid",
+   "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example Studio//Bookings//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:6a1f00000000000000000003@www.example.com\r\nDTSTAMP:20261126T100000Z\r\nDTSTART:20270301T080000Z\r\nDTEND:20270301T090000Z\r\nSUMMARY:Relaxing Massage - Example Studio\r\nLOCATION:Example Studio\\, Calle Ejemplo 1\\, 28001 Madrid\r\nDESCRIPTION:Relaxing Massage (60 min)\r\nSTATUS:CONFIRMED\r\nSEQUENCE:0\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  },
+  {
+   "name": "a home visit in Spanish: no place name, two services, accents folded whole",
+   "stamp": "2026-11-26T10:00:00.500Z",
+   "entry": {
+    "uid": "6a1f00000000000000000007@www.example.com",
+    "title": "Masaje Relajante, Limpieza Facial Profunda - Example Studio",
+    "start": "2027-03-02T15:30:00.000Z",
+    "end": "2027-03-02T17:35:00.000Z",
+    "place": "",
+    "address": "Calle de Alcalá 123, 4º B, 28009 Madrid",
+    "notes": "Masaje Relajante (60 min)\nLimpieza Facial Profunda (60 min)\nA domicilio: el equipo llega con camilla y toallas; reserva un espacio de 2 × 1,5 m.",
+    "url": null,
+    "status": "tentative",
+    "sequence": 0
+   },
+   "location": "Calle de Alcalá 123, 4º B, 28009 Madrid",
+   "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//clodhub//device-calendar//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:6a1f00000000000000000007@www.example.com\r\nDTSTAMP:20261126T100000Z\r\nDTSTART:20270302T153000Z\r\nDTEND:20270302T173500Z\r\nSUMMARY:Masaje Relajante\\, Limpieza Facial Profunda - Example Studio\r\nLOCATION:Calle de Alcalá 123\\, 4º B\\, 28009 Madrid\r\nDESCRIPTION:Masaje Relajante (60 min)\\nLimpieza Facial Profunda (60 min)\\nA\r\n  domicilio: el equipo llega con camilla y toallas\\; reserva un espacio de \r\n 2 × 1\\,5 m.\r\nSTATUS:TENTATIVE\r\nSEQUENCE:0\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  },
+  {
+   "name": "a cancelled booking with a public address, escaped text and dropped control characters",
+   "stamp": "2027-02-27T18:45:59.999Z",
+   "entry": {
+    "uid": "6a1f00000000000000000008@www.example.com",
+    "title": "Deep Facial; \"special\", with \\ backslash",
+    "start": "2027-03-03T09:00:00.000Z",
+    "end": "2027-03-03T10:00:00.000Z",
+    "place": "  Example Studio ",
+    "address": "Calle Ejemplo 1",
+    "notes": "Line one\r\nLine two\rLine three\twith a tab\u0007 and a bell",
+    "url": "https://www.example.com/en/reserve",
+    "status": "cancelled",
+    "sequence": 1
+   },
+   "location": "Example Studio, Calle Ejemplo 1",
+   "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//clodhub//device-calendar//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:6a1f00000000000000000008@www.example.com\r\nDTSTAMP:20270227T184559Z\r\nDTSTART:20270303T090000Z\r\nDTEND:20270303T100000Z\r\nSUMMARY:Deep Facial\\; \"special\"\\, with \\\\ backslash\r\nLOCATION:Example Studio\\, Calle Ejemplo 1\r\nDESCRIPTION:Line one\\nLine two\\nLine three\twith a tab and a bell\r\nURL:https://www.example.com/en/reserve\r\nSTATUS:CANCELLED\r\nSEQUENCE:1\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  },
+  {
+   "name": "no place, no address and no notes leave their lines out",
+   "stamp": "2027-01-01T00:00:00.000Z",
+   "entry": {
+    "uid": "x@example.com",
+    "title": "Booking",
+    "start": "2027-01-02T00:00:00.000Z",
+    "end": "2027-01-02T00:00:00.000Z",
+    "place": "",
+    "address": " ",
+    "notes": "",
+    "url": null,
+    "status": "confirmed",
+    "sequence": 3
+   },
+   "location": "",
+   "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//clodhub//device-calendar//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:x@example.com\r\nDTSTAMP:20270101T000000Z\r\nDTSTART:20270102T000000Z\r\nDTEND:20270102T000000Z\r\nSUMMARY:Booking\r\nSTATUS:CONFIRMED\r\nSEQUENCE:3\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  },
+  {
+   "name": "a long title with characters of four octets near the fold",
+   "stamp": "2027-01-01T00:00:00.000Z",
+   "entry": {
+    "uid": "y@example.com",
+    "title": "Regalo 🎁 para Ana: Masaje Relajante 🌿 y Limpieza Facial Profunda 💆 en Example Studio, con té 🍵 al final de la sesión",
+    "start": "2027-04-10T08:00:00.000Z",
+    "end": "2027-04-10T10:00:00.000Z",
+    "place": "Example Studio",
+    "address": "",
+    "notes": "Recuerda: llega 10 minutos antes.",
+    "url": null,
+    "status": "confirmed",
+    "sequence": 0
+   },
+   "location": "Example Studio",
+   "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//clodhub//device-calendar//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:y@example.com\r\nDTSTAMP:20270101T000000Z\r\nDTSTART:20270410T080000Z\r\nDTEND:20270410T100000Z\r\nSUMMARY:Regalo 🎁 para Ana: Masaje Relajante 🌿 y Limpieza Facial Profu\r\n nda 💆 en Example Studio\\, con té 🍵 al final de la sesión\r\nLOCATION:Example Studio\r\nDESCRIPTION:Recuerda: llega 10 minutos antes.\r\nSTATUS:CONFIRMED\r\nSEQUENCE:0\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  }
+ ]
+}
