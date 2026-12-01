@@ -1,6 +1,6 @@
 {
   "name": "device-calendar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
   "title": "Device calendar",
   "description": "A booking added to the customer's own calendar with no calendar permission: EventKitUI's event editor on iPhone, iPad and Mac, the calendar app's new event screen on Android, and the booking's .ics file on the website, from one calendar entry written in TypeScript, Swift and Kotlin against shared fixtures.",
@@ -103,7 +103,7 @@
     "integration": "Apple: `.sheet(isPresented: $adding) { CalendarEntrySheet(entry: entry) { saved in adding = false } }` where `entry = CalendarEntry(uid: \"\\(booking.id)@\\(host)\", title:, start: booking.startsAt, end: booking.endsAt, place:, address:, notes:)`. On a Mac Catalyst build whose editor asks for access first, call `try await DeviceCalendar.requestWriteAccess(store)` (needs the `NSCalendarsWriteOnlyAccessUsageDescription` text and the calendars entitlement, which apple-host cannot write yet). Android: `if (!DeviceCalendar.add(context, entry)) { /* offer the .ics file or the booking's calendarUrl */ }`. Web: `<a href={icsDataUrl(icsText(entry))} download=\"booking.ics\">`, or the API's `calendarUrl`, which serves the same text. Never put the booking's token in `url`: calendars are shared and synced.",
     "infrastructure": "None. The calendar app on the device stores the event; the component keeps nothing.",
     "verification": "Required-local: `node --test tests/web.test.ts` runs the shared fixtures (`tests/fixtures/entries.json`: five entries with their location and .ics text: a confirmed booking with the application's own product id, a home visit in Spanish with accents folded whole, escaping and dropped control characters with a public address and a cancellation, empty lines left out, and four-octet characters near the fold), the default stamp and clock, the refusal of entries only a programming mistake gives, the data address and the example. Platform: `python3 tests/native.py apple` compiles the Swift with `tests/apple/main.swift` for this Mac and runs the same fixtures, then type-checks every source for the iOS simulator, Mac Catalyst and the Apple TV simulator (where the editor is left out). `python3 tests/native.py android` builds `tests/android/gradle` with Gradle: every Kotlin source, `DeviceCalendar` compiled against the Android SDK's `android.jar` (platform 36), then runs the same fixtures and the new event screen's extras on the JVM; it needs the Android SDK (found through `sdkmanager`) and downloads the Kotlin Gradle plugin when Gradle's cache lacks it. No calendar is opened by any check.",
-    "scenarios": "After booking a Relaxing Massage at Example Studio the customer taps \"Add to calendar\": on an iPhone the event editor opens with the title, times, place and notes filled, they pick their personal calendar and save; on Android the calendar app's new event screen opens the same way; on a phone without a calendar app the app offers the booking's .ics file instead; on the website the link downloads booking.ics, which any calendar imports. When the booking is cancelled the app offers the file again with `cancelled` and sequence 1, so a calendar that imported it marks it cancelled.",
+    "scenarios": "After booking Example service 1 at Example Shop the customer taps \"Add to calendar\": on an iPhone the event editor opens with the title, times, place and notes filled, they pick their personal calendar and save; on Android the calendar app's new event screen opens the same way; on a phone without a calendar app the app offers the booking's .ics file instead; on the website the link downloads booking.ics, which any calendar imports. When the booking is cancelled the app offers the file again with `cancelled` and sequence 1, so a calendar that imported it marks it cancelled.",
     "updates": "Patch updates replace the files only; the component keeps no data. Events already added stay in the customer's calendars, which own them."
   },
   "agentInstructions": "Select this component for an application whose apps or website let customers add a booking to their calendar. No settings or connections; the application's confirmation and wallet screens call it.",
@@ -296,13 +296,13 @@
     {
       "reference": {
         "name": "pkg:clod/com.clodhub/device-calendar-class",
-        "version": "1.0.0",
-        "digest": "772ab02d22b7bd9329b3b4260194d1d164391ce92e10fcea9e68e561dab86269"
+        "version": "1.1.0",
+        "digest": "1e2c7f3978b789229e4fda7ee3e1c25862f0dea60f86f3ddefe5be60d52a62d5"
       },
       "descriptor": {
         "format": 3,
         "name": "pkg:clod/com.clodhub/device-calendar-class",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "title": "Device calendar",
         "summary": "A booking added to the customer's own calendar: the system's event editor on Apple devices and Android, an .ics file on the website",
         "category": "scheduling/calendars",
@@ -338,7 +338,7 @@
         "inventory": [
           {
             "path": "classes/device-calendar-class/check.mjs",
-            "digest": "56fb79cdd756465ab638213c8b1fdf8f07e87d6124ca565a63002813ba282b73"
+            "digest": "a09f2a5ce7188d70148c8a6ad08faba5ba704a3bad10e77711bf8c3fb62618db"
           },
           {
             "path": "classes/device-calendar-class/device-calendar.json",
@@ -379,8 +379,8 @@
   "implements": [
     {
       "name": "pkg:clod/com.clodhub/device-calendar-class",
-      "version": "1.0.0",
-      "digest": "772ab02d22b7bd9329b3b4260194d1d164391ce92e10fcea9e68e561dab86269"
+      "version": "1.1.0",
+      "digest": "1e2c7f3978b789229e4fda7ee3e1c25862f0dea60f86f3ddefe5be60d52a62d5"
     }
   ],
   "upstream": [],

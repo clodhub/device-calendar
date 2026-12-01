@@ -61,13 +61,13 @@ test("icsDataUrl gives a link a browser saves as the file", () => {
 test("the example turns a booking into the first fixture's calendar file", () => {
   const answer: BookingAnswer = {
     id: "6a1f00000000000000000003", status: "confirmed", startsAt: "2027-03-01T08:00:00.000Z", endsAt: "2027-03-01T09:00:00.000Z",
-    services: [{ itemName: "Relaxing Massage", minutes: 60 }], place: { kind: "studio", name: "Example Studio", address: "Calle Ejemplo 1, 28001 Madrid" },
+    services: [{ itemName: "Example service 1", minutes: 60 }], place: { kind: "shop", name: "Example Shop", address: "Calle Ejemplo 1, 28001 Madrid" },
   };
-  const studio = { name: "Example Studio", host: "www.example.com" };
-  assert.equal(icsText(bookingEntry(answer, studio), { stamp: new Date(fixture.entries[0].stamp), productId: fixture.entries[0].productId }), fixture.entries[0].ics);
-  const cancelled = bookingEntry({ ...answer, status: "cancelled" }, studio);
+  const shop = { name: "Example Shop", host: "www.example.com" };
+  assert.equal(icsText(bookingEntry(answer, shop), { stamp: new Date(fixture.entries[0].stamp), productId: fixture.entries[0].productId }), fixture.entries[0].ics);
+  const cancelled = bookingEntry({ ...answer, status: "cancelled" }, shop);
   assert.deepEqual([cancelled.status, cancelled.sequence], ["cancelled", 1]);
-  const home = bookingEntry({ ...answer, place: { kind: "home", name: null, address: "Calle de Alcalá 123, 28009 Madrid" } }, studio);
+  const home = bookingEntry({ ...answer, place: { kind: "home", name: null, address: "Calle de Alcalá 123, 28009 Madrid" } }, shop);
   assert.equal(entryLocation(home), "Calle de Alcalá 123, 28009 Madrid");
-  assert.ok(decodeURIComponent(calendarLink(answer, studio, new Date("2026-11-26T10:00:00.000Z"))).includes("UID:6a1f00000000000000000003@www.example.com"));
+  assert.ok(decodeURIComponent(calendarLink(answer, shop, new Date("2026-11-26T10:00:00.000Z"))).includes("UID:6a1f00000000000000000003@www.example.com"));
 });

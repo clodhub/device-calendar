@@ -23,7 +23,7 @@
 <text xml:space="preserve" text-anchor="start" x="44.88" y="-141.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Component | Example definition</text>
 <text xml:space="preserve" text-anchor="start" x="79" y="-131.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Device calendar</text>
 <text xml:space="preserve" text-anchor="start" x="31" y="-121.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">pkg:clod/com.clodhub/device&#45;calendar</text>
-<text xml:space="preserve" text-anchor="start" x="65.5" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.1.0</text>
+<text xml:space="preserve" text-anchor="start" x="65.5" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.2.0</text>
 <text xml:space="preserve" text-anchor="start" x="9" y="-83" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">INPUTS</text>
 <text xml:space="preserve" text-anchor="start" x="161" y="-83" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">OUTPUTS</text>
 <polygon fill="#222b3a" stroke="none" points="3,-3 3,-73 63.12,-73 63.12,-3 3,-3"/>

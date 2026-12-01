@@ -36,8 +36,8 @@ fun main() {
         check(text.split("\r\n").all { it.toByteArray(Charsets.UTF_8).size <= 75 }, "$name: lines of 75 octets at most")
         assertions += 3
     }
-    check(insertExtras(entries[0]) == mapOf("title" to "Relaxing Massage - Example Studio", "beginTime" to 1803888000000L, "endTime" to 1803891600000L,
-        "eventLocation" to "Example Studio, Calle Ejemplo 1, 28001 Madrid", "description" to "Relaxing Massage (60 min)", "availability" to 0),
+    check(insertExtras(entries[0]) == mapOf("title" to "Example service 1 - Example Shop", "beginTime" to 1803888000000L, "endTime" to 1803891600000L,
+        "eventLocation" to "Example Shop, Calle Ejemplo 1, 28001 Madrid", "description" to "Example service 1 (60 min)", "availability" to 0),
         "new event extras: ${insertExtras(entries[0])}")
     check(insertExtras(entries[2])["description"] == "Line one\r\nLine two\rLine three\twith a tab\u0007 and a bell\nhttps://www.example.com/en/reserve",
         "the address follows the notes")

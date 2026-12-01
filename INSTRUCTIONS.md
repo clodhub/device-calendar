@@ -3,7 +3,7 @@
 ## For the agent
 Select this component for an application whose apps or website let customers add a booking to their calendar. No settings or connections; the application's confirmation and wallet screens call it.
 
-- Select package `pkg:clod/com.clodhub/device-calendar` version `0.1.0`.
+- Select package `pkg:clod/com.clodhub/device-calendar` version `0.2.0`.
 - No installer settings.
 - Connect the provided `device-calendar` (com.clodhub/device-calendar 1.0.0) to the consumer that needs it.
 - No accounts or keys are needed.

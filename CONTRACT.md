@@ -44,7 +44,7 @@ Required-local: `node --test tests/web.test.ts` runs the shared fixtures (`tests
 - `python3 tests/native.py android` (android, platform; tools: python3 3.12, gradle 9.5, java 26.0, sdkmanager 22.0)
 
 ## Scenarios and presentation
-After booking a Relaxing Massage at Example Studio the customer taps "Add to calendar": on an iPhone the event editor opens with the title, times, place and notes filled, they pick their personal calendar and save; on Android the calendar app's new event screen opens the same way; on a phone without a calendar app the app offers the booking's .ics file instead; on the website the link downloads booking.ics, which any calendar imports. When the booking is cancelled the app offers the file again with `cancelled` and sequence 1, so a calendar that imported it marks it cancelled.
+After booking Example service 1 at Example Shop the customer taps "Add to calendar": on an iPhone the event editor opens with the title, times, place and notes filled, they pick their personal calendar and save; on Android the calendar app's new event screen opens the same way; on a phone without a calendar app the app offers the booking's .ics file instead; on the website the link downloads booking.ics, which any calendar imports. When the booking is cancelled the app offers the file again with `cancelled` and sequence 1, so a calendar that imported it marks it cancelled.
 
 ## Updates and removal
 Patch updates replace the files only; the component keeps no data. Events already added stay in the customer's calendars, which own them.

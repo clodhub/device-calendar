@@ -27,7 +27,7 @@ for item in fixture["entries"] as! [[String: Any]] {
     assertions += 3
 }
 let plain = CalendarEntry(uid: "z@example.com", title: "Booking", start: instant("2027-01-02T00:00:00.000Z"), end: instant("2027-01-02T01:00:00.000Z"),
-                          place: "Example Studio", address: "", notes: "")
+                          place: "Example Shop", address: "", notes: "")
 check(plain.status == .confirmed && plain.sequence == 0 && plain.url == nil, "an entry is confirmed, first version, without an address by default")
 check(icsText(plain, stamp: instant("2027-01-01T00:00:00.000Z")).contains("PRODID:-//clodhub//device-calendar//EN\r\n"), "the default product id")
 print("device-calendar Swift checks passed: \(assertions + 2) assertions")
